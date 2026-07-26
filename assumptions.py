@@ -1,7 +1,7 @@
 #Here I define all variables that are considered assumed
 
 forcastLength = 5
-discountRate = .1225 #required return based on risk
+discountRate = 1000 #this is placeholder, discount means required return based on risk and uses WACC value
 terminalGrowthRate = .030
 taxRate = 0.21
 revenueGrowth = 0.18

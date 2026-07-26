@@ -1,5 +1,6 @@
 import assumptions as assump
 import initStat as initial
+import wacc 
 
 def forecastRevenue(time):
     if isinstance(assump.revenueGrowth, float):
@@ -16,7 +17,7 @@ def FCF(rev, prevRev):
     return NOPAT + DA - (rev * assump.capEx) - ((rev - prevRev) * assump.workingCap)
 
 def totalCalculator(freeCash, time):
-    return freeCash/((1 + assump.discountRate)**time)
+    return freeCash/((1 + wacc.getWACC())**time)
 
 
 def valuation():
@@ -27,8 +28,8 @@ def valuation():
         freeCash = FCF(revenue, forecastRevenue(i-1))
         total += totalCalculator(freeCash, i)
         FCFLast = freeCash
-    TV = FCFLast*(1 + assump.terminalGrowthRate) / (assump.discountRate - assump.terminalGrowthRate)
-    deflTV = TV / ((1 + assump.discountRate)**assump.forcastLength)
+    TV = FCFLast*(1 + assump.terminalGrowthRate) / (wacc.getWACC() - assump.terminalGrowthRate)
+    deflTV = TV / ((1 + wacc.getWACC())**assump.forcastLength)
     total += deflTV
     return total 
 
